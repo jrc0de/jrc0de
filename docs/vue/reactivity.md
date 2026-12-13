@@ -37,6 +37,29 @@ setInterval(() => {
 Dans le `<script>`, on lit et on modifie la valeur avec `.value`. Dans le `<template>`, Vue _déballe_ automatiquement le `ref` : on écrit simplement `seconds`.
 :::
 
+## La fonction `reactive()`
+
+Pour rendre un objet réactif, on peut utiliser la fonction `reactive()`. Elle prend un objet et renvoie cet objet _surveillé_. Quand l'une de ses propriétés change, le template est mis à jour. Contrairement à `ref()`, on accède aux propriétés directement, sans `.value`.
+
+```vue
+<template>
+   <p>{{ user.name }}, {{ user.age }} ans</p>
+   <button @click="user.age++">Vieillir d'un an</button>
+</template>
+
+<script setup>
+import { reactive } from "vue"
+const user = reactive({
+   name: "Marie",
+   age: 30,
+})
+</script>
+```
+
+::: tip Astuce
+La fonction `reactive()` est facultative car la fonction `ref()` peut aussi contenir un objet (`const user = ref({ name: "Marie" })`) accessible via `user.value.name` dans le script.
+:::
+
 ## La fonction `computed()`
 
 Quand une valeur se calcule à partir d'autres données réactives, on utilise la fonction `computed()`. Elle prend une fonction qui renvoie le résultat, et Vue le recalcule automatiquement quand les données dont il dépend changent. Le résultat est mis en cache : tant que ces données ne changent pas, Vue réutilise la dernière valeur au lieu de refaire le calcul.
