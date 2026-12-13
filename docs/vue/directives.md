@@ -63,7 +63,7 @@ const visible = ref(true)
 ```
 
 ::: tip Astuce
-Préférer `v-show` pour un élément qui change souvent d'état (un menu déroulant, par exemple), et `v-if` quand la condition change rarement ou que l'élément ne doit pas exister du tout dans la page.
+Préférer `v-show` uniquement pour les éléments qui changent souvent d'état de visibilité.
 :::
 
 ## Directive `v-bind`
