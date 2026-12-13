@@ -1,4 +1,4 @@
-# Liaison de classes et de styles
+# Liaison de classes
 
 ## Introduction
 
@@ -14,7 +14,7 @@ On passe un objet à la directive `:class` pour ajouter ou retirer des classes d
 </template>
 ```
 
-### Liaison de plusieurs classes
+## Liaison de plusieurs classes
 
 Il suffit d'ajouter des clés à l'objet. La directive `:class` peut aussi coexister avec l'attribut `class` classique : Vue fusionne les deux. Quand `isActive` ou `hasError` change, la liste des classes est mise à jour.
 
@@ -37,7 +37,7 @@ const hasError = ref(false)
 Un nom de classe contenant un tiret (`text-danger`) doit être écrit entre guillemets, car ce n'est pas un nom de clé JavaScript valide sans eux.
 :::
 
-### Objet défini dans le script
+## Objet défini dans le script
 
 L'objet n'a pas besoin d'être écrit dans le template. On peut le déclarer dans le script et le passer à la directive `:class`. Modifier une propriété de l'objet (`classObject.active = false`) met à jour les classes de l'élément.
 
@@ -52,5 +52,21 @@ const classObject = reactive({
    active: true,
    "text-danger": false,
 })
+</script>
+```
+
+## Liaison par tableau
+
+On peut aussi passer un tableau à la directive `:class`. Chaque élément du tableau est une classe à appliquer. Ici, les éléments du tableau sont des variables : Vue remplace chacune par sa valeur, et les classes sont ajoutées dans l'ordre.
+
+```vue
+<template>
+   <div :class="[activeClass, errorClass]"></div>
+</template>
+
+<script setup>
+import { ref } from "vue"
+const activeClass = ref("active")
+const errorClass = ref("text-danger")
 </script>
 ```

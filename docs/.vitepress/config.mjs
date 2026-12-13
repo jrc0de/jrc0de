@@ -136,7 +136,7 @@ export default defineConfig({
                   { text: "Structure de base", link: "/vue/index" },
                   { text: "La réactivité", link: "/vue/reactivity" },
                   { text: "Les directives", link: "/vue/directives" },
-                  { text: "Classes et styles", link: "/vue/class-style" },
+                  { text: "Liaisons de classes", link: "/vue/class-binding" },
                ],
             },
          ],

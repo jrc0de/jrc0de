@@ -68,7 +68,7 @@ Préférer `v-show` pour un élément qui change souvent d'état (un menu dérou
 
 ## Directive `v-bind`
 
-La syntaxe _moustache_ ne fonctionne pas pour les attributs HTML. Pour lier un attribut à une donnée, on utilise la directive `v-bind`. Sa forme peut être raccourcie avec la syntaxe `:`. Pour les attributs booléens, l'attribut est présent si la valeur est `true`, et supprimé si elle est `false`.
+La syntaxe _moustache_ ne fonctionne pas pour les attributs HTML. Pour lier un attribut à une donnée, on utilise la directive `v-bind`. Sa forme peut être raccourcie avec la syntaxe `:`. Entre les guillemets d'une directive, le contenu est une expression JavaScript évaluée par Vue, et non du texte. Pour les attributs booléens, l'attribut est présent si la valeur est `true`, et supprimé si elle est `false`.
 
 ```vue
 <template>
