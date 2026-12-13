@@ -137,6 +137,7 @@ export default defineConfig({
                   { text: "La réactivité", link: "/vue/reactivity" },
                   { text: "Les directives", link: "/vue/directives" },
                   { text: "Liaisons de classes", link: "/vue/class-binding" },
+                  { text: "Les composants", link: "/vue/components" },
                ],
             },
          ],
