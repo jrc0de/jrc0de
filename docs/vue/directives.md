@@ -84,12 +84,12 @@ const appLink = ref("https://vuejs.org")
 
 ## Directive `v-for`
 
-La directive `v-for` répète un élément pour chaque valeur d'un tableau, sous la forme `element in elements`. On y ajoute un attribut `:key` contenant un identifiant unique, qui permet à Vue de suivre chaque élément quand la liste change.
+La directive `v-for` répète un élément pour chaque valeur d'un tableau, sous la forme `element in elements`. On y ajoute un attribut `:key` contenant un identifiant unique, qui permet à Vue de suivre chaque élément quand la liste change. La directive `v-for` accepte aussi un objet ou un nombre, et un paramètre supplémentaire entre parenthèses permet de récupérer l'index ou la clé.
 
 ```vue
 <template>
    <ul>
-      <li v-for="fruit in fruits" :key="fruit.id">{{ fruit.name }}</li>
+      <li v-for="(fruit, index) in fruits" :key="fruit.id">{{ index }} : {{ fruit.name }}</li>
    </ul>
 </template>
 
@@ -102,6 +102,16 @@ const fruits = ref([
 ])
 </script>
 ```
+
+| Source  | Syntaxe                         | Remarque                             |
+| ------- | ------------------------------- | ------------------------------------ |
+| Tableau | `(element, index) in elements`  | `index` est facultatif               |
+| Objet   | `(value, key, index) in object` | `key` et `index` sont facultatifs    |
+| Nombre  | `n in 5`                        | `n` est une valeur, qui commence à 1 |
+
+::: warning Avertissement
+Éviter d'utiliser l'`index` comme `:key` si la liste peut être réordonnée ou modifiée : Vue ne pourrait plus suivre correctement les éléments. Préférer un identifiant propre à la donnée, comme `fruit.id`.
+:::
 
 ## Directive `v-model`
 
