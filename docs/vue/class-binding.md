@@ -20,10 +20,7 @@ Il suffit d'ajouter des clés à l'objet. La directive `:class` peut aussi coexi
 
 ```vue
 <template>
-   <div
-      class="static"
-      :class="{ active: isActive, 'text-danger': hasError }"
-   ></div>
+   <div class="static" :class="{ active: isActive, 'text-danger': hasError }"></div>
 </template>
 
 <script setup>

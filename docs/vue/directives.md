@@ -89,16 +89,16 @@ La directive `v-for` répète un élément pour chaque valeur d'un tableau, sous
 ```vue
 <template>
    <ul>
-      <li v-for="fruit in fruits" :key="fruit.id">{{ fruit.nom }}</li>
+      <li v-for="fruit in fruits" :key="fruit.id">{{ fruit.name }}</li>
    </ul>
 </template>
 
 <script setup>
 import { ref } from "vue"
 const fruits = ref([
-   { id: 1, nom: "Pomme" },
-   { id: 2, nom: "Poire" },
-   { id: 3, nom: "Cerise" },
+   { id: 1, name: "Pomme" },
+   { id: 2, name: "Poire" },
+   { id: 3, name: "Cerise" },
 ])
 </script>
 ```

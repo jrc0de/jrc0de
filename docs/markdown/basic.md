@@ -108,9 +108,5 @@ Un troisième argument optionnel, entre guillemets, ajoute un attribut `title` �
 Génère :
 
 ```html
-<img
-   src="chemin/vers/image.png"
-   alt="Texte alternatif"
-   title="Légende de l'image"
-/>
+<img src="chemin/vers/image.png" alt="Texte alternatif" title="Légende de l'image" />
 ```

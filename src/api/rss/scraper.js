@@ -9,9 +9,7 @@ function extractVideosFromNextData($) {
       const content = $(el).html() ?? ""
       if (!content.includes('\\"items\\"')) return
 
-      const match = content.match(
-         /\\"items\\":\s*(\[[\s\S]+?\])\s*,\s*\\"variant\\"/,
-      )
+      const match = content.match(/\\"items\\":\s*(\[[\s\S]+?\])\s*,\s*\\"variant\\"/)
       if (!match?.[1]) return
 
       const unescaped = match[1]
@@ -20,9 +18,7 @@ function extractVideosFromNextData($) {
          .replace(/\\n/g, "\n")
          .replace(/\\r/g, "\r")
          .replace(/\\t/g, "\t")
-         .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) =>
-            String.fromCharCode(parseInt(hex, 16)),
-         )
+         .replace(/\\u([0-9a-fA-F]{4})/g, (_, hex) => String.fromCharCode(parseInt(hex, 16)))
 
       try {
          const items = JSON.parse(unescaped)
@@ -63,8 +59,7 @@ async function fetchPage(url) {
       headers: {
          "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0",
-         Accept:
-            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+         Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
          "Accept-Language": "fr-FR,fr;q=0.9",
       },
    })
@@ -81,9 +76,7 @@ export async function scrapeVideos(config, cache, cacheDuration) {
       return cache.data
    }
 
-   console.log(
-      `🔄 Cache ${config.title} expiré ou vide, récupération des données...`,
-   )
+   console.log(`🔄 Cache ${config.title} expiré ou vide, récupération des données...`)
 
    try {
       const $ = await fetchPage(config.playlistUrl)
@@ -106,10 +99,7 @@ export async function scrapeVideos(config, cache, cacheDuration) {
       cache.timestamp = Date.now()
       return allVideos
    } catch (error) {
-      console.error(
-         "❌ Erreur de récupération:",
-         error instanceof Error ? error.message : error,
-      )
+      console.error("❌ Erreur de récupération:", error instanceof Error ? error.message : error)
       return []
    }
 }

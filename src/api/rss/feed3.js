@@ -44,8 +44,7 @@ async function fetchPage(url) {
       headers: {
          "User-Agent":
             "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:122.0) Gecko/20100101 Firefox/122.0",
-         Accept:
-            "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+         Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
          "Accept-Language": "fr-FR,fr;q=0.9",
       },
    })
@@ -89,19 +88,13 @@ function extractAvis($) {
 
 async function scrapeAvis() {
    const now = Date.now()
-   if (
-      cache.data &&
-      cache.timestamp &&
-      now - cache.timestamp < CACHE_DURATION
-   ) {
+   if (cache.data && cache.timestamp && now - cache.timestamp < CACHE_DURATION) {
       const age = Math.round((now - cache.timestamp) / 1000 / 60)
       console.log(`✨ Utilisation du cache ${config.title} (age: ${age} min)`)
       return cache.data
    }
 
-   console.log(
-      `🔄 Cache ${config.title} expiré ou vide, récupération des données...`,
-   )
+   console.log(`🔄 Cache ${config.title} expiré ou vide, récupération des données...`)
 
    try {
       const $ = await fetchPage(LIST_URL)
@@ -124,17 +117,13 @@ async function scrapeAvis() {
       cache.timestamp = Date.now()
       return all
    } catch (error) {
-      console.error(
-         "❌ Erreur de récupération:",
-         error instanceof Error ? error.message : error,
-      )
+      console.error("❌ Erreur de récupération:", error instanceof Error ? error.message : error)
       return []
    }
 }
 
 // Évite de casser le CDATA si le texte contient "]]>"
-const cdata = (s) =>
-   `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`
+const cdata = (s) => `<![CDATA[${String(s).replace(/]]>/g, "]]]]><![CDATA[>")}]]>`
 
 function generateAvisRSS(avis) {
    const header = `<?xml version="1.0" encoding="UTF-8"?>
@@ -178,8 +167,7 @@ function generateAvisRSS(avis) {
 }
 
 app.get("/rss/feed3", async (c) => {
-   const ip =
-      c.req.header("x-forwarded-for") ?? c.req.header("x-real-ip") ?? "unknown"
+   const ip = c.req.header("x-forwarded-for") ?? c.req.header("x-real-ip") ?? "unknown"
    const userAgent = c.req.header("user-agent")?.substring(0, 50) ?? "unknown"
    console.log(`📥 Requête /feed3 - IP: ${ip} - UA: ${userAgent}...`)
 
