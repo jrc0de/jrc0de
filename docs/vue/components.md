@@ -41,3 +41,36 @@ import ButtonCounter from "./components/ButtonCounter.vue"
 ::: tip Astuce
 Cliquer sur un bouton n'incrémente que son propre compteur : chaque instance possède son propre `count`.
 :::
+
+## Props
+
+Par défaut, un composant est isolé : il ne voit pas les données de son parent. Les `props` sont des attributs personnalisés que le parent passe à l'enfant. L'enfant doit les déclarer avec `defineProps`. Dans sa forme la plus simple, on lui donne un tableau contenant le nom des props.
+
+Dans le parent, on passe les props comme des attributs HTML, en _kebab-case_ (`post-title`), car le HTML ne distingue pas les majuscules des minuscules. Dans l'enfant, on les déclare en _camelCase_ (`postTitle`) : Vue fait la conversion automatiquement.
+
+```vue
+<!-- src/App.vue -->
+<template>
+   <UserCard first-name="Ada" last-name="Lovelace" />
+   <UserCard first-name="Alan" last-name="Turing" />
+</template>
+
+<script setup>
+import UserCard from "./components/UserCard.vue"
+</script>
+```
+
+```vue
+<!-- src/components/UserCard.vue -->
+<template>
+   <p>{{ firstName }} {{ lastName }}</p>
+</template>
+
+<script setup>
+defineProps(["firstName", "lastName"])
+</script>
+```
+
+::: warning Attention
+Les props sont en lecture seule : un composant ne doit jamais modifier une prop reçue. Les données circulent du parent vers l'enfant.
+:::
