@@ -46,7 +46,7 @@ Cliquer sur un bouton n'incrémente que son propre compteur : chaque instance po
 
 Par défaut, un composant est isolé : il ne voit pas les données de son parent. Les `props` sont des attributs personnalisés que le parent passe à l'enfant. L'enfant doit les déclarer avec `defineProps`. Dans sa forme la plus simple, on lui donne un tableau contenant le nom des props.
 
-Dans le parent, on passe les props comme des attributs HTML, en _kebab-case_ (`post-title`), car le HTML ne distingue pas les majuscules des minuscules. Dans l'enfant, on les déclare en _camelCase_ (`postTitle`) : Vue fait la conversion automatiquement.
+Dans le parent, on passe les props comme des attributs HTML, en _kebab-case_ (`first-name`), car le HTML ne distingue pas les majuscules des minuscules. Dans l'enfant, on les déclare en _camelCase_ (`firstName`) : Vue fait la conversion automatiquement.
 
 ```vue
 <!-- src/App.vue -->
@@ -74,3 +74,21 @@ defineProps(["firstName", "lastName"])
 ::: warning Attention
 Les props sont en lecture seule : un composant ne doit jamais modifier une prop reçue. Les données circulent du parent vers l'enfant.
 :::
+
+## Valider les props
+
+Au lieu d'un tableau, on peut déclarer les props sous forme d'objet pour les valider. Chaque prop reçoit alors un type (`String`, `Number`, `Boolean`, `Array`, `Object`...) ou un objet de configuration : `type` pour le type attendu, `required` pour la rendre obligatoire, `default` pour donner une valeur par défaut si le parent ne la fournit pas. En cas de non-respect, Vue affiche un avertissement dans la console de développement.
+
+```vue
+<!-- src/components/UserCard.vue -->
+<template>
+   <p>{{ firstName }} {{ lastName }}</p>
+</template>
+
+<script setup>
+defineProps({
+   firstName: String,
+   lastName: { type: String, required: true, default: "Inconnu" },
+})
+</script>
+```
