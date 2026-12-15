@@ -42,7 +42,7 @@ import ButtonCounter from "./components/ButtonCounter.vue"
 Cliquer sur un bouton n'incrémente que son propre compteur : chaque instance possède son propre `count`.
 :::
 
-## Props
+## Les props
 
 Par défaut, un composant est isolé : il ne voit pas les données de son parent. Les `props` sont des attributs personnalisés que le parent passe à l'enfant. L'enfant doit les déclarer avec `defineProps`. Dans sa forme la plus simple, on lui donne un tableau contenant le nom des props.
 
