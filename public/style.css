@@ -1,91 +1,206 @@
 @font-face {
-   font-family: "Outfit";
+   font-family: "EB Garamond";
    font-style: normal;
-   font-weight: 700;
+   font-weight: 400;
    font-display: swap;
-   src: url("/fonts/outfit-latin-700-normal.woff2") format("woff2");
+   src: url(/fonts/eb-garamond-latin-400-normal.woff2) format("woff2");
+   unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-   font-family: "JetBrains Mono";
-   font-style: normal;
-   font-weight: 700;
+   font-family: "EB Garamond";
+   font-style: italic;
+   font-weight: 400;
    font-display: swap;
-   src: url("/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2");
+   src: url(/fonts/eb-garamond-latin-400-italic.woff2) format("woff2");
+   unicode-range:
+      U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+      U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 :root {
-   --bg: #0c1422;
-   --yellow: #fdb436;
-   --cloud: #cfd8e6;
-   color-scheme: dark;
+   color-scheme: light;
+   --vellum: #f1e4bd;
+   --ink: #2a2016;
+   --ink-soft: #5b4a35;
+   --rule: #c4ae7c;
+   --accent: #2d4b78; /* bleu lapis */
+   --rubric: #9c2f1c; /* rouge des initiales */
+   --medal: 5.5rem;
+   --logo: 10rem;
 }
 
-*,
-*::before,
-*::after {
+* {
    box-sizing: border-box;
 }
 
-html,
-body {
-   height: 100%;
+html {
+   background: var(--vellum);
 }
 
 body {
    margin: 0;
-   display: grid;
-   place-items: center;
-   background: var(--bg);
-   font-family:
-      "Outfit",
-      ui-sans-serif,
-      system-ui,
-      -apple-system,
-      "Segoe UI",
-      Roboto,
-      sans-serif;
+   color: var(--ink);
+   font-family: "EB Garamond", Georgia, serif;
+   font-size: 1.2rem;
+   line-height: 1.6;
+}
+
+main {
+   max-width: 42rem;
+   margin: 0 auto;
+   padding: 4.5rem 1.5rem 3rem;
+}
+
+/* ---- liens discrets (adresses, GitHub) : pointillés, bleu lapis au survol ---- */
+.links a,
+.social a {
+   color: var(--ink-soft);
+   text-decoration: underline dotted var(--rule);
+   text-decoration-thickness: 2px;
+   text-underline-offset: 0.25em;
+}
+
+.links a:hover,
+.links a:focus-visible,
+.social a:hover,
+.social a:focus-visible {
+   color: var(--accent);
+   text-decoration-color: var(--accent);
+}
+
+/* ---- en-tête ---- */
+header {
+   display: flex;
+   align-items: center;
+   gap: 2rem;
+   margin-bottom: 4rem;
+}
+
+header img {
+   width: var(--logo);
+   height: var(--logo);
+   flex: none;
+   border-radius: 50%;
+   object-fit: cover;
+   /* petit contour : un filet de parchemin, puis un liseré brun */
+   box-shadow:
+      0 0 0 3px var(--vellum),
+      0 0 0 4.5px var(--ink-soft),
+      0 8px 20px rgba(70, 45, 10, 0.25);
 }
 
 h1 {
    margin: 0;
-   display: flex;
+   font-size: clamp(3rem, 9vw, 4.2rem);
+   font-weight: 400;
+   line-height: 1.05;
+   letter-spacing: 0.01em;
+}
+
+header p {
+   margin: 0.4rem 0 0;
+   color: var(--ink-soft);
+   font-style: italic;
+}
+
+/* lien GitHub du site, sous la description */
+header .social {
+   margin-top: 0.6rem;
+   font-size: 1rem;
+   font-style: normal;
+}
+
+.social svg,
+.links svg {
+   width: 1em;
+   height: 1em;
+   margin-right: 0.4em;
+   vertical-align: -0.12em;
+   fill: currentColor;
+}
+
+h2 {
+   margin: 0 0 1.5rem;
+   padding-bottom: 0.5rem;
+   border-bottom: 1px solid var(--rule);
+   color: var(--rubric);
+   font-size: 1.25rem;
+   font-weight: 400;
+   font-style: italic;
+}
+
+ul {
+   list-style: none;
+   margin: 0;
+   padding: 0;
+}
+
+li + li {
+   margin-top: 2rem;
+}
+
+/* ---- une entrée = un médaillon + un texte ---- */
+.entry {
+   display: grid;
+   grid-template-columns: var(--medal) 1fr;
+   gap: 1.25rem;
    align-items: center;
-   gap: 0.15em;
-   font-size: clamp(3rem, 14vw, 9rem);
-   font-weight: 700;
-   line-height: 1;
-   letter-spacing: -0.03em;
-   white-space: nowrap;
+}
+
+.medal {
+   display: block;
+   width: var(--medal);
+   height: var(--medal);
+   border-radius: 50%;
+   object-fit: cover;
 }
 
 .name {
-   color: var(--yellow);
+   margin: 0;
+   color: var(--accent);
+   font-size: 1.7rem;
+   font-weight: 400;
+   font-style: italic;
+   line-height: 1.2;
 }
 
-.cloud {
-   height: 1.05em;
-   width: auto;
-   color: var(--cloud);
-   flex: none;
-   animation: float 6s ease-in-out infinite;
+.desc {
+   margin: 0.25rem 0 0.6rem;
 }
 
-.cloud text {
-   fill: var(--bg);
-   font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-   font-size: 26px;
-   font-weight: 700;
+/* adresse du projet, cliquable */
+.links {
+   margin: 0;
+   font-size: 1rem;
 }
 
-@keyframes float {
-   50% {
-      transform: translateY(-0.07em);
+/* ---- pied de page ---- */
+footer {
+   margin-top: 4rem;
+   padding-top: 1rem;
+   border-top: 1px solid var(--rule);
+   color: var(--ink-soft);
+   font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+   :root {
+      --medal: 4.25rem;
+      --logo: 8rem;
    }
-}
-
-@media (prefers-reduced-motion: reduce) {
-   .cloud {
-      animation: none;
+   main {
+      padding-top: 3rem;
+   }
+   header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+   }
+   .entry {
+      gap: 1rem;
+      align-items: start;
    }
 }
