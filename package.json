@@ -8,9 +8,9 @@
       "knip": "knip"
    },
    "dependencies": {
-      "@hono/bun": "^1.0.2",
+      "@hono/bun": "^1.0.3",
       "cheerio": "^1.2.0",
-      "hono": "^5.0.3"
+      "hono": "^5.0.5"
    },
    "devDependencies": {
       "knip": "^6.57.0"
